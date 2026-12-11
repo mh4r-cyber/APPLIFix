@@ -28,9 +28,12 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction
 RUN mkdir -p database storage/framework/{sessions,views,cache} storage/logs bootstrap/cache \
     && touch database/database.sqlite \
     && chown -R www-data:www-data /var/www/html \
-    && chmod -R 775 storage bootstrap/cache database
+    && chmod -R 775 storage bootstrap/cache database \
+    && chmod 664 database/database.sqlite
 
 CMD php artisan config:clear \
     && php artisan view:clear \
     && php artisan migrate --force \
+    && php artisan db:seed --force \
+    && chown -R www-data:www-data database storage bootstrap/cache \
     && apache2-foreground
