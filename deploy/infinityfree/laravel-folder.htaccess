@@ -1,0 +1,8 @@
+# Nobody should ever open the app folder (.env, code, uploads) from the browser.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>
