@@ -13,6 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias(['admin' => EnsureUserIsAdmin::class]);
 
         // Signed-out visitors go to the login page; signed-in users who open
