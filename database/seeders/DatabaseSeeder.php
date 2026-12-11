@@ -7,19 +7,14 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Creates or updates the administrator account ONLY. There is no sample data:
-     * customers register themselves and the admin adds real technicians
-     * from Admin > Technicians.
-     *
-     * Default login (CHANGE THE PASSWORD after your first sign-in):
-     *   admin@applifix.test / password
-     * Override with ADMIN_NAME, ADMIN_EMAIL, ADMIN_PHONE, ADMIN_PASSWORD in .env before seeding.
-     */
     public function run(): void
     {
-        $email = env('ADMIN_EMAIL', 'admin@applifix.test');
-        $password = env('ADMIN_PASSWORD', 'password');
+        $email = env('ADMIN_EMAIL');
+        $password = env('ADMIN_PASSWORD');
+
+        if (! $email || ! $password) {
+            return;
+        }
 
         $admin = User::firstOrNew(['email' => $email]);
 
